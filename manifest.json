@@ -1,0 +1,16 @@
+{
+	"id": "plex",
+	"name": "Plex",
+	"version": "0.1.0",
+	"description": "Browse and watch your Plex media server on the TV",
+	"protocol": 2,
+	"features": ["dashboard", "screen", "playback"],
+	"permissions": ["network", "storage"],
+	"network": {
+		"domains": ["plex.tv", "app.plex.tv", "*.plex.direct"]
+	},
+	"entryScreenId": "browse",
+	"icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><rect width=\"48\" height=\"48\" rx=\"10\" fill=\"#E5A00D\"/><path d=\"M12 12h7l11 12-11 12h-7l11-12zm15 0h7v24h-7z\" fill=\"#FFFFFF\"/></svg>",
+	"primaryColor": "#e5a00d",
+	"secondaryColor": "#1a1a1a"
+}
