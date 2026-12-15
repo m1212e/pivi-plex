@@ -1,0 +1,68 @@
+{
+ "MediaContainer": {
+  "size": 3,
+  "allowSync": true,
+  "art": "/:/resources/show-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "3",
+  "librarySectionID": 2,
+  "librarySectionTitle": "TV Shows",
+  "librarySectionUUID": "cc73f3c6-3f89-4eb7-ac97-584ea7c4aade",
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Test Show",
+  "title1": "TV Shows",
+  "title2": "Test Show",
+  "viewGroup": "season",
+  "viewMode": 65593,
+  "Directory": [
+   {
+    "leafCount": 6,
+    "thumb": "",
+    "viewedLeafCount": 1,
+    "key": "/library/metadata/3/allLeaves",
+    "title": "All episodes"
+   }
+  ],
+  "Metadata": [
+   {
+    "ratingKey": "4",
+    "key": "/library/metadata/4/children",
+    "parentRatingKey": "3",
+    "guid": "tv.plex.agents.none://4",
+    "parentGuid": "tv.plex.agents.none://3",
+    "type": "season",
+    "title": "Season 1",
+    "parentKey": "/library/metadata/3",
+    "parentTitle": "Test Show",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "viewCount": 1,
+    "lastViewedAt": 1797344055,
+    "leafCount": 3,
+    "viewedLeafCount": 1,
+    "addedAt": 1797344005,
+    "updatedAt": 1797344007
+   },
+   {
+    "ratingKey": "8",
+    "key": "/library/metadata/8/children",
+    "parentRatingKey": "3",
+    "guid": "tv.plex.agents.none://8",
+    "parentGuid": "tv.plex.agents.none://3",
+    "type": "season",
+    "title": "Season 2",
+    "parentKey": "/library/metadata/3",
+    "parentTitle": "Test Show",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "leafCount": 3,
+    "viewedLeafCount": 0,
+    "addedAt": 1797344006,
+    "updatedAt": 1797344007
+   }
+  ]
+ }
+}

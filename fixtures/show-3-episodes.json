@@ -1,0 +1,404 @@
+{
+ "MediaContainer": {
+  "size": 6,
+  "allowSync": true,
+  "art": "/:/resources/show-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "key": "3",
+  "librarySectionID": 2,
+  "librarySectionTitle": "TV Shows",
+  "librarySectionUUID": "cc73f3c6-3f89-4eb7-ac97-584ea7c4aade",
+  "mixedParents": true,
+  "nocache": true,
+  "parentIndex": 1,
+  "parentTitle": "Test Show",
+  "title1": "TV Shows",
+  "title2": "Test Show",
+  "viewGroup": "episode",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "5",
+    "key": "/library/metadata/5",
+    "parentRatingKey": "4",
+    "grandparentRatingKey": "3",
+    "guid": "tv.plex.agents.none://5",
+    "parentGuid": "tv.plex.agents.none://4",
+    "grandparentGuid": "tv.plex.agents.none://3",
+    "type": "episode",
+    "title": "Episode 1",
+    "grandparentKey": "/library/metadata/3",
+    "parentKey": "/library/metadata/4",
+    "grandparentTitle": "Test Show",
+    "parentTitle": "Season 1",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "viewCount": 1,
+    "lastViewedAt": 1797344055,
+    "thumb": "/library/metadata/5/thumb/1797344011",
+    "duration": 20000,
+    "addedAt": 1797343967,
+    "updatedAt": 1797344011,
+    "createdAtAccuracy": "epoch",
+    "createdAtTZOffset": "0",
+    "Media": [
+     {
+      "id": 3,
+      "duration": 20000,
+      "bitrate": 2716,
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.78,
+      "audioChannels": 1,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "720",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 0,
+      "has64bitOffsets": false,
+      "videoProfile": "high",
+      "Part": [
+       {
+        "id": 3,
+        "key": "/library/parts/3/1797343967/file.mp4",
+        "duration": 20000,
+        "file": "/data/TV/Test Show/Season 01/Test Show - S01E01.mp4",
+        "size": 6790985,
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "high"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Episode 1",
+      "type": "snapshot",
+      "url": "/library/metadata/5/thumb/1797344011"
+     }
+    ]
+   },
+   {
+    "ratingKey": "6",
+    "key": "/library/metadata/6",
+    "parentRatingKey": "4",
+    "grandparentRatingKey": "3",
+    "guid": "tv.plex.agents.none://6",
+    "parentGuid": "tv.plex.agents.none://4",
+    "grandparentGuid": "tv.plex.agents.none://3",
+    "type": "episode",
+    "title": "Episode 2",
+    "grandparentKey": "/library/metadata/3",
+    "parentKey": "/library/metadata/4",
+    "grandparentTitle": "Test Show",
+    "parentTitle": "Season 1",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 1,
+    "thumb": "/library/metadata/6/thumb/1797344011",
+    "duration": 20000,
+    "addedAt": 1797343970,
+    "updatedAt": 1797344011,
+    "createdAtAccuracy": "epoch",
+    "createdAtTZOffset": "0",
+    "Media": [
+     {
+      "id": 4,
+      "duration": 20000,
+      "bitrate": 2717,
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.78,
+      "audioChannels": 1,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "720",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 0,
+      "has64bitOffsets": false,
+      "videoProfile": "high",
+      "Part": [
+       {
+        "id": 4,
+        "key": "/library/parts/4/1797343970/file.mp4",
+        "duration": 20000,
+        "file": "/data/TV/Test Show/Season 01/Test Show - S01E02.mp4",
+        "size": 6791266,
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "high"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Episode 2",
+      "type": "snapshot",
+      "url": "/library/metadata/6/thumb/1797344011"
+     }
+    ]
+   },
+   {
+    "ratingKey": "7",
+    "key": "/library/metadata/7",
+    "parentRatingKey": "4",
+    "grandparentRatingKey": "3",
+    "guid": "tv.plex.agents.none://7",
+    "parentGuid": "tv.plex.agents.none://4",
+    "grandparentGuid": "tv.plex.agents.none://3",
+    "type": "episode",
+    "title": "Episode 3",
+    "grandparentKey": "/library/metadata/3",
+    "parentKey": "/library/metadata/4",
+    "grandparentTitle": "Test Show",
+    "parentTitle": "Season 1",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 1,
+    "thumb": "/library/metadata/7/thumb/1797344011",
+    "duration": 20000,
+    "addedAt": 1797343974,
+    "updatedAt": 1797344011,
+    "createdAtAccuracy": "epoch",
+    "createdAtTZOffset": "0",
+    "Media": [
+     {
+      "id": 5,
+      "duration": 20000,
+      "bitrate": 2716,
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.78,
+      "audioChannels": 1,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "720",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 0,
+      "has64bitOffsets": false,
+      "videoProfile": "high",
+      "Part": [
+       {
+        "id": 5,
+        "key": "/library/parts/5/1797343974/file.mp4",
+        "duration": 20000,
+        "file": "/data/TV/Test Show/Season 01/Test Show - S01E03.mp4",
+        "size": 6791192,
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "high"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Episode 3",
+      "type": "snapshot",
+      "url": "/library/metadata/7/thumb/1797344011"
+     }
+    ]
+   },
+   {
+    "ratingKey": "9",
+    "key": "/library/metadata/9",
+    "parentRatingKey": "8",
+    "grandparentRatingKey": "3",
+    "guid": "tv.plex.agents.none://9",
+    "parentGuid": "tv.plex.agents.none://8",
+    "grandparentGuid": "tv.plex.agents.none://3",
+    "type": "episode",
+    "title": "Episode 1",
+    "grandparentKey": "/library/metadata/3",
+    "parentKey": "/library/metadata/8",
+    "grandparentTitle": "Test Show",
+    "parentTitle": "Season 2",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 2,
+    "thumb": "/library/metadata/9/thumb/1797344010",
+    "duration": 20000,
+    "addedAt": 1797343978,
+    "updatedAt": 1797344010,
+    "createdAtAccuracy": "epoch",
+    "createdAtTZOffset": "0",
+    "Media": [
+     {
+      "id": 6,
+      "duration": 20000,
+      "bitrate": 2716,
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.78,
+      "audioChannels": 1,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "720",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 0,
+      "has64bitOffsets": false,
+      "videoProfile": "high",
+      "Part": [
+       {
+        "id": 6,
+        "key": "/library/parts/6/1797343978/file.mp4",
+        "duration": 20000,
+        "file": "/data/TV/Test Show/Season 02/Test Show - S02E01.mp4",
+        "size": 6790985,
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "high"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Episode 1",
+      "type": "snapshot",
+      "url": "/library/metadata/9/thumb/1797344010"
+     }
+    ]
+   },
+   {
+    "ratingKey": "10",
+    "key": "/library/metadata/10",
+    "parentRatingKey": "8",
+    "grandparentRatingKey": "3",
+    "guid": "tv.plex.agents.none://10",
+    "parentGuid": "tv.plex.agents.none://8",
+    "grandparentGuid": "tv.plex.agents.none://3",
+    "type": "episode",
+    "title": "Episode 2",
+    "grandparentKey": "/library/metadata/3",
+    "parentKey": "/library/metadata/8",
+    "grandparentTitle": "Test Show",
+    "parentTitle": "Season 2",
+    "summary": "",
+    "index": 2,
+    "parentIndex": 2,
+    "year": 2026,
+    "thumb": "/library/metadata/10/thumb/1797344012",
+    "duration": 20000,
+    "addedAt": 1797343981,
+    "updatedAt": 1797344012,
+    "createdAtAccuracy": "epoch",
+    "createdAtTZOffset": "0",
+    "Media": [
+     {
+      "id": 7,
+      "duration": 20000,
+      "bitrate": 2717,
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.78,
+      "audioChannels": 1,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "720",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 0,
+      "has64bitOffsets": false,
+      "videoProfile": "high",
+      "Part": [
+       {
+        "id": 7,
+        "key": "/library/parts/7/1797343981/file.mp4",
+        "duration": 20000,
+        "file": "/data/TV/Test Show/Season 02/Test Show - S02E02.mp4",
+        "size": 6791266,
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "high"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Episode 2",
+      "type": "snapshot",
+      "url": "/library/metadata/10/thumb/1797344012"
+     }
+    ]
+   },
+   {
+    "ratingKey": "11",
+    "key": "/library/metadata/11",
+    "parentRatingKey": "8",
+    "grandparentRatingKey": "3",
+    "guid": "tv.plex.agents.none://11",
+    "parentGuid": "tv.plex.agents.none://8",
+    "grandparentGuid": "tv.plex.agents.none://3",
+    "type": "episode",
+    "title": "Episode 3",
+    "grandparentKey": "/library/metadata/3",
+    "parentKey": "/library/metadata/8",
+    "grandparentTitle": "Test Show",
+    "parentTitle": "Season 2",
+    "summary": "",
+    "index": 3,
+    "parentIndex": 2,
+    "year": 2026,
+    "thumb": "/library/metadata/11/thumb/1797344012",
+    "duration": 20000,
+    "addedAt": 1797343985,
+    "updatedAt": 1797344012,
+    "createdAtAccuracy": "epoch",
+    "createdAtTZOffset": "0",
+    "Media": [
+     {
+      "id": 8,
+      "duration": 20000,
+      "bitrate": 2716,
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.78,
+      "audioChannels": 1,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "720",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 0,
+      "has64bitOffsets": false,
+      "videoProfile": "high",
+      "Part": [
+       {
+        "id": 8,
+        "key": "/library/parts/8/1797343985/file.mp4",
+        "duration": 20000,
+        "file": "/data/TV/Test Show/Season 02/Test Show - S02E03.mp4",
+        "size": 6791192,
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "high"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Episode 3",
+      "type": "snapshot",
+      "url": "/library/metadata/11/thumb/1797344012"
+     }
+    ]
+   }
+  ]
+ }
+}

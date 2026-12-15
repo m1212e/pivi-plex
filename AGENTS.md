@@ -11,30 +11,72 @@ protocol. The comments in `node_modules/@pivi/sdk/src/*.ts` are the specificatio
 ## Files
 
 - `manifest.json`: what the app is, which features it implements, and which hosts it may reach
-  (`network.domains`): `plex.tv`/`app.plex.tv` for the account and PIN flow, `*.plex.direct`
+  (`network.domains`): `plex.tv`/`app.plex.tv` for the account and the sign-in, `*.plex.direct`
   for every published media server.
-- `main.ts`: connects the app to pivi with `defineApp`: the sign-in, servers, libraries, show
-  and search screens and the home cards.
-- `api.ts`: Plex's account API (`plex.tv/api/v2`, the documented app authentication: a PIN the
-  person enters at app.plex.tv/link) and the media server's API (sections, items, children,
-  the direct stream of a part).
-- `auth.ts`: the access token and the picked server, the only things kept in `/storage`.
+- `main.ts`: connects the app to pivi with `defineApp`. Nothing else.
+- `plexApp.ts`: the app's state and behavior: sign-in, servers, loading, navigation, events,
+  `resolveStream` and `resolveNext`. Takes a host object, so tests drive it with a fake one.
+- `views.ts`: every screen and home card as pure functions of the state (`Model`).
+- `api.ts`: Plex's account API (`plex.tv/api/v2`: PINs, the user, the servers with their own
+  tokens) and the media server's API (libraries, items, hubs, search, watched state, images,
+  the transcoder's decision). No protocol code.
+- `connections.ts`: which of a server's connections to use (see "Reaching the server").
+- `stream.ts`: whether an item plays directly or through the transcoder, and the stream for it.
+- `auth.ts`: the account token, the picked server and the install's client id, the only things
+  kept in `/storage`. `recentSearches.ts`: the last searches.
+- `fixtures/`: responses recorded from a real Plex Media Server, used by the tests.
+- `test/`: `fakePlex.ts` (fake plex.tv, fake server, fake host that checks every message
+  against the host's schemas), `plexApp.spec.ts` (the whole app), `units.spec.ts`,
+  `live.spec.ts` (only with a real server, see below).
 
 ## What is implemented
 
-Sign-in with the PIN flow, the account's servers (pick one when there is more than one),
-a library's content, a show page with its seasons' episodes, search, and playback of any
-episode or movie via its direct stream (no transcoding: the host's player decodes it).
+- Sign-in with Plex's PIN flow: a 4-character code for plex.tv/link on the TV, and a strong PIN
+  in the link sent to the phone (app.plex.tv/auth). Whichever gets linked signs in. Codes renew
+  when they expire. A token Plex refuses signs the profile out with a note.
+- The account's servers, owned and shared (each with its own access token), a picker when there
+  is more than one, the choice remembered.
+- Home: the server's own rows (continue watching, on deck, recently added). Libraries: movie and
+  TV libraries in the sidebar, a poster grid with infinite scroll, sort (A–Z, recently added,
+  newest) and an unwatched filter. Movie page (hero, watched toggle, genres, director, cast).
+  Show page (up next, seasons, episodes with progress, mark a season watched). Search as you
+  type, grouped into movies, shows and episodes, with recent searches.
+- Home cards: what the account is watching (resume cards with progress), then the newest
+  movies and episodes. Only playable items, since a card can't open a page of the app.
+- Playback: MP4/WebM files the TV decodes (H.264, or HEVC/VP9/AV1 where the player says it
+  decodes them; AAC/MP3/Opus/FLAC audio) play directly, with quality tiers that switch to the
+  transcoder below the source. Everything else (MKV, AC3/DTS, HEVC on a device without it, a
+  subtitle the viewer selected in Plex) goes through the universal transcoder as HLS, which
+  copies the video when it can. External WebVTT subtitles are offered to the player.
+- At the end of a video (`resolveNext`) it is marked watched, and an episode goes on with the
+  next one of the show.
 
-Not implemented: multiple libraries on the dashboard, watch progress, the next-up row.
+Not possible with today's host: resuming from where the account stopped (the player has no
+start position) and reporting progress while watching (the host doesn't tell the app the
+position). SRT subtitles can't be offered as tracks (the host takes WebVTT only); a selected one
+is burned in instead.
+
+## Reaching the server
+
+pivi's sandbox lets an app reach ports 80/443 on public addresses only, and the host fetches
+streams and images from public addresses only. So the app uses a server's public connection on
+port 443 (Plex: Settings, Remote Access, public port set manually to 443), then other public
+ones; LAN connections are never used. When nothing answers, the screen explains this.
+
+The transcoder's playlist URL carries the token and the X-Plex-* identity as query parameters,
+since the host fetches it without the app's headers.
 
 ## Commands
 
 - `bun install`
-- `bun run dev`: run the app against a fake pivi host. Try `status`, `dashboard`, `screen main`,
-  `stream <id>`, `domains`, `problems`. `bun run dev -- --exec "domains"` runs commands once
+- `bun run dev`: run the app against a fake pivi host. Try `status`, `dashboard`, `screen browse`,
+  `stream <ratingKey>`, `domains`, `problems`. `bun run dev -- --exec "domains"` runs commands once
   and exits non-zero when the host would reject something.
 - `bun run validate`: static checks. `bun test`, `bun run typecheck`.
+- Against a real server: start one with
+  `docker run -d --network host -v <media>:/data plexinc/pms-docker`, add libraries, then
+  `PLEX_LIVE_URL=http://127.0.0.1:32400 bun test` runs the app tests against it (an unclaimed
+  server answers local requests without a token).
 - `bun run image`: bundle the app and build its image from `Containerfile` with buildah (or podman).
 - `bun run publish -- <registry>/<repository>`: build and push to any OCI registry, tagged with
   the manifest version and `latest`. Credentials: `PIVI_REGISTRY_USERNAME` and

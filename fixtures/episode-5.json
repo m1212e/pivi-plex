@@ -1,0 +1,117 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 2,
+  "librarySectionTitle": "TV Shows",
+  "librarySectionUUID": "cc73f3c6-3f89-4eb7-ac97-584ea7c4aade",
+  "Metadata": [
+   {
+    "ratingKey": "5",
+    "key": "/library/metadata/5",
+    "parentRatingKey": "4",
+    "grandparentRatingKey": "3",
+    "guid": "tv.plex.agents.none://5",
+    "parentGuid": "tv.plex.agents.none://4",
+    "grandparentGuid": "tv.plex.agents.none://3",
+    "type": "episode",
+    "title": "Episode 1",
+    "grandparentKey": "/library/metadata/3",
+    "parentKey": "/library/metadata/4",
+    "librarySectionTitle": "TV Shows",
+    "librarySectionID": 2,
+    "librarySectionKey": "/library/sections/2",
+    "grandparentTitle": "Test Show",
+    "parentTitle": "Season 1",
+    "summary": "",
+    "index": 1,
+    "parentIndex": 1,
+    "viewCount": 1,
+    "lastViewedAt": 1797344055,
+    "thumb": "/library/metadata/5/thumb/1797344011",
+    "duration": 20000,
+    "addedAt": 1797343967,
+    "updatedAt": 1797344011,
+    "createdAtAccuracy": "epoch",
+    "createdAtTZOffset": "0",
+    "Media": [
+     {
+      "id": 3,
+      "duration": 20000,
+      "bitrate": 2716,
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.78,
+      "audioChannels": 1,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "720",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 0,
+      "has64bitOffsets": false,
+      "videoProfile": "high",
+      "Part": [
+       {
+        "id": 3,
+        "key": "/library/parts/3/1797343967/file.mp4",
+        "duration": 20000,
+        "file": "/data/TV/Test Show/Season 01/Test Show - S01E01.mp4",
+        "size": 6790985,
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": false,
+        "videoProfile": "high",
+        "Stream": [
+         {
+          "id": 5,
+          "streamType": 1,
+          "default": true,
+          "codec": "h264",
+          "index": 0,
+          "bitrate": 2640,
+          "codedHeight": 720,
+          "codedWidth": 1280,
+          "frameRate": 25.0,
+          "hasScalingMatrix": false,
+          "height": 720,
+          "level": 31,
+          "profile": "high",
+          "refFrames": 1,
+          "scanType": "progressive",
+          "streamIdentifier": "1",
+          "width": 1280,
+          "displayTitle": "720p",
+          "extendedDisplayTitle": "720p (H.264)"
+         },
+         {
+          "id": 6,
+          "streamType": 2,
+          "selected": true,
+          "default": true,
+          "codec": "aac",
+          "index": 1,
+          "channels": 1,
+          "bitrate": 69,
+          "samplingRate": 44100,
+          "streamIdentifier": "2",
+          "displayTitle": "Unknown (AAC Mono)",
+          "extendedDisplayTitle": "Unknown (AAC Mono)"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Episode 1",
+      "type": "snapshot",
+      "url": "/library/metadata/5/thumb/1797344011"
+     }
+    ]
+   }
+  ]
+ }
+}

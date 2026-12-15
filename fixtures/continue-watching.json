@@ -1,0 +1,126 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "Hub": [
+   {
+    "hubKey": "/library/metadata/6",
+    "key": "/hubs/continueWatching/items",
+    "title": "Continue Watching",
+    "type": "mixed",
+    "hubIdentifier": "continueWatching",
+    "context": "hub.continueWatching",
+    "size": 1,
+    "more": false,
+    "Metadata": [
+     {
+      "ratingKey": "6",
+      "key": "/library/metadata/6",
+      "parentRatingKey": "4",
+      "grandparentRatingKey": "3",
+      "guid": "tv.plex.agents.none://6",
+      "parentGuid": "tv.plex.agents.none://4",
+      "grandparentGuid": "tv.plex.agents.none://3",
+      "type": "episode",
+      "title": "Episode 2",
+      "grandparentKey": "/library/metadata/3",
+      "parentKey": "/library/metadata/4",
+      "librarySectionTitle": "TV Shows",
+      "librarySectionID": 2,
+      "librarySectionKey": "/library/sections/2",
+      "grandparentTitle": "Test Show",
+      "parentTitle": "Season 1",
+      "summary": "",
+      "index": 2,
+      "parentIndex": 1,
+      "lastViewedAt": 1797344055,
+      "includedAt": 1797344055,
+      "thumb": "/library/metadata/6/thumb/1797344011",
+      "duration": 20000,
+      "addedAt": 1797343970,
+      "updatedAt": 1797344011,
+      "createdAtAccuracy": "epoch",
+      "createdAtTZOffset": "0",
+      "Media": [
+       {
+        "id": 4,
+        "duration": 20000,
+        "bitrate": 2717,
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": 1.78,
+        "audioChannels": 1,
+        "audioCodec": "aac",
+        "videoCodec": "h264",
+        "videoResolution": "720",
+        "container": "mp4",
+        "videoFrameRate": "PAL",
+        "optimizedForStreaming": 0,
+        "has64bitOffsets": false,
+        "videoProfile": "high",
+        "Part": [
+         {
+          "id": 4,
+          "key": "/library/parts/4/1797343970/file.mp4",
+          "duration": 20000,
+          "file": "/data/TV/Test Show/Season 01/Test Show - S01E02.mp4",
+          "size": 6791266,
+          "container": "mp4",
+          "has64bitOffsets": false,
+          "optimizedForStreaming": false,
+          "videoProfile": "high",
+          "Stream": [
+           {
+            "id": 7,
+            "streamType": 1,
+            "default": true,
+            "codec": "h264",
+            "index": 0,
+            "bitrate": 2640,
+            "codedHeight": 720,
+            "codedWidth": 1280,
+            "frameRate": 25.0,
+            "hasScalingMatrix": false,
+            "height": 720,
+            "level": 31,
+            "profile": "high",
+            "refFrames": 1,
+            "scanType": "progressive",
+            "streamIdentifier": "1",
+            "width": 1280,
+            "displayTitle": "720p",
+            "extendedDisplayTitle": "720p (H.264)"
+           },
+           {
+            "id": 8,
+            "streamType": 2,
+            "selected": true,
+            "default": true,
+            "codec": "aac",
+            "index": 1,
+            "channels": 1,
+            "bitrate": 69,
+            "samplingRate": 44100,
+            "streamIdentifier": "2",
+            "displayTitle": "Unknown (AAC Mono)",
+            "extendedDisplayTitle": "Unknown (AAC Mono)"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "Image": [
+       {
+        "alt": "Episode 2",
+        "type": "snapshot",
+        "url": "/library/metadata/6/thumb/1797344011"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

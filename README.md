@@ -21,8 +21,14 @@ it to any OCI registry and enter the printed reference on pivi's Apps page:
 bun run publish -- ghcr.io/<you>/pivi-plex
 ```
 
-Sign in on the TV with the code shown, at `app.plex.tv/link`. The app reaches any published
-server the account can, over `*.plex.direct`.
+Sign in on the TV with the code shown at `plex.tv/link`, or with the link sent to your phone.
+
+pivi can only reach a Plex server over the internet on port 443: in Plex, open Settings, Remote
+Access, turn it on and set the public port manually to 443. LAN connections are not used, since
+pivi's sandbox doesn't allow apps into the local network.
+
+What plays: MP4 files with H.264 and AAC play directly; everything else (MKV, HEVC, AC3/DTS, a
+selected subtitle) is converted by the server's transcoder. See `AGENTS.md` for the details.
 
 The image is described by `Containerfile`: your `main.ts`, bundled with tsdown into one
 file, on Node, for linux/amd64 and linux/arm64.

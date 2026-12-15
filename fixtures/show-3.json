@@ -1,0 +1,36 @@
+{
+ "MediaContainer": {
+  "size": 1,
+  "allowSync": true,
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 2,
+  "librarySectionTitle": "TV Shows",
+  "librarySectionUUID": "cc73f3c6-3f89-4eb7-ac97-584ea7c4aade",
+  "Metadata": [
+   {
+    "ratingKey": "3",
+    "key": "/library/metadata/3/children",
+    "guid": "tv.plex.agents.none://3",
+    "type": "show",
+    "title": "Test Show",
+    "librarySectionTitle": "TV Shows",
+    "librarySectionID": 2,
+    "librarySectionKey": "/library/sections/2",
+    "summary": "",
+    "index": 1,
+    "viewCount": 1,
+    "lastViewedAt": 1797344055,
+    "leafCount": 6,
+    "viewedLeafCount": 1,
+    "childCount": 2,
+    "addedAt": 1797344005,
+    "updatedAt": 1797344007,
+    "Location": [
+     {
+      "path": "/data/TV/Test Show"
+     }
+    ]
+   }
+  ]
+ }
+}

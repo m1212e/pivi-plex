@@ -1,8 +1,8 @@
 {
 	"id": "plex",
 	"name": "Plex",
-	"version": "0.1.0",
-	"description": "Browse and watch your Plex media server on the TV",
+	"version": "0.2.0",
+	"description": "Watch the movies and shows on your Plex Media Server, with continue watching, next episodes and search",
 	"protocol": 2,
 	"features": ["dashboard", "screen", "playback"],
 	"permissions": ["network", "storage"],

@@ -1,0 +1,134 @@
+{
+ "MediaContainer": {
+  "size": 2,
+  "allowSync": true,
+  "art": "/:/resources/movie-fanart.jpg",
+  "identifier": "com.plexapp.plugins.library",
+  "librarySectionID": 1,
+  "librarySectionTitle": "Movies",
+  "librarySectionUUID": "29e0d684-54cc-48f5-8ba4-8b34e0d4be25",
+  "thumb": "/:/resources/video.png",
+  "title1": "Movies",
+  "title2": "All Movies",
+  "viewGroup": "movie",
+  "viewMode": 65592,
+  "Metadata": [
+   {
+    "ratingKey": "1",
+    "key": "/library/metadata/1",
+    "guid": "tv.plex.agents.none://1",
+    "type": "movie",
+    "title": "Big Test Movie (2020)",
+    "subtype": "clip",
+    "summary": "",
+    "thumb": "/library/metadata/1/thumb/1797344136",
+    "art": "/library/metadata/1/art/1797344136",
+    "duration": 40000,
+    "addedAt": 1797343954,
+    "updatedAt": 1797344136,
+    "createdAtAccuracy": "epoch",
+    "createdAtTZOffset": "0",
+    "Media": [
+     {
+      "id": 1,
+      "duration": 40000,
+      "bitrate": 2722,
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.78,
+      "audioChannels": 1,
+      "audioCodec": "aac",
+      "videoCodec": "h264",
+      "videoResolution": "720",
+      "container": "mp4",
+      "videoFrameRate": "PAL",
+      "optimizedForStreaming": 1,
+      "has64bitOffsets": false,
+      "videoProfile": "high",
+      "Part": [
+       {
+        "id": 1,
+        "key": "/library/parts/1/1797343954/file.mp4",
+        "duration": 40000,
+        "file": "/data/Movies/Big Test Movie (2020)/Big Test Movie (2020).mp4",
+        "size": 13610064,
+        "container": "mp4",
+        "has64bitOffsets": false,
+        "optimizedForStreaming": true,
+        "videoProfile": "high"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Big Test Movie (2020)",
+      "type": "coverPoster",
+      "url": "/library/metadata/1/thumb/1797344136"
+     },
+     {
+      "alt": "Big Test Movie (2020)",
+      "type": "background",
+      "url": "/library/metadata/1/art/1797344136"
+     }
+    ]
+   },
+   {
+    "ratingKey": "2",
+    "key": "/library/metadata/2",
+    "guid": "tv.plex.agents.none://2",
+    "type": "movie",
+    "title": "Other Film (2018)",
+    "subtype": "clip",
+    "summary": "",
+    "thumb": "/library/metadata/2/thumb/1797344137",
+    "art": "/library/metadata/2/art/1797344137",
+    "duration": 40025,
+    "addedAt": 1797343963,
+    "updatedAt": 1797344137,
+    "createdAtAccuracy": "epoch",
+    "createdAtTZOffset": "0",
+    "Media": [
+     {
+      "id": 2,
+      "duration": 40025,
+      "bitrate": 268,
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.78,
+      "audioChannels": 1,
+      "audioCodec": "ac3",
+      "videoCodec": "h264",
+      "videoResolution": "1080",
+      "container": "mkv",
+      "videoFrameRate": "PAL",
+      "videoProfile": "high",
+      "Part": [
+       {
+        "id": 2,
+        "key": "/library/parts/2/1797343963/file.mkv",
+        "duration": 40025,
+        "file": "/data/Movies/Other Film (2018)/Other Film (2018).mkv",
+        "size": 1338497,
+        "container": "mkv",
+        "videoProfile": "high"
+       }
+      ]
+     }
+    ],
+    "Image": [
+     {
+      "alt": "Other Film (2018)",
+      "type": "coverPoster",
+      "url": "/library/metadata/2/thumb/1797344137"
+     },
+     {
+      "alt": "Other Film (2018)",
+      "type": "background",
+      "url": "/library/metadata/2/art/1797344137"
+     }
+    ]
+   }
+  ]
+ }
+}
