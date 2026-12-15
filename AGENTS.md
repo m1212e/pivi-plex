@@ -50,10 +50,14 @@ protocol. The comments in `node_modules/@pivi/sdk/src/*.ts` are the specificatio
   copies the video when it can. External WebVTT subtitles are offered to the player.
 - At the end of a video (`resolveNext`) it is marked watched, and an episode goes on with the
   next one of the show.
+- Resume and progress: `resolveStream` answers with `startPosition` from the item's viewOffset
+  (or the last position the player reported in this run, which the server may not have yet).
+  `onPlaybackProgress` sends the player's position to the server's `/:/timeline` (playing,
+  paused, stopped; an `ended` is a stop at the full duration), so continue watching and other
+  Plex clients stay in step, and Plex marks an item watched past 90%. Nothing is stored locally.
+  `progress.ts` decides when a position is worth resuming.
 
-Not possible with today's host: resuming from where the account stopped (the player has no
-start position) and reporting progress while watching (the host doesn't tell the app the
-position). SRT subtitles can't be offered as tracks (the host takes WebVTT only); a selected one
+SRT subtitles can't be offered as tracks (the host takes WebVTT only); a selected one
 is burned in instead.
 
 ## Reaching the server

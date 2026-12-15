@@ -546,6 +546,35 @@ export async function setWatched(server: Server, key: string, watched: boolean):
 	);
 }
 
+// --- watch progress ---------------------------------------------------------------
+
+export type TimelineState = 'playing' | 'paused' | 'stopped';
+
+/**
+ * Tells the server where playback is, the way Plex's own players do: it keeps
+ * the item's viewOffset (continue watching), shows the session on the
+ * dashboard, and marks the item watched once a stop comes past 90%.
+ */
+export async function reportTimeline(
+	server: Server,
+	key: string,
+	state: TimelineState,
+	positionSeconds: number,
+	durationSeconds: number
+): Promise<void> {
+	await send(
+		serverUrl(server, '/:/timeline', {
+			ratingKey: key,
+			key: `/library/metadata/${key}`,
+			state,
+			time: Math.round(positionSeconds * 1000),
+			duration: Math.round(durationSeconds * 1000),
+			identifier: 'com.plexapp.plugins.library'
+		}),
+		{ token: server.token }
+	);
+}
+
 // --- images -----------------------------------------------------------------------
 
 export type ImageSize = { width: number; height: number };

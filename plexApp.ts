@@ -4,6 +4,7 @@
 // the host, and tests drive it with a fake host.
 import { randomUUID } from 'node:crypto';
 import type { AppContext, AppHandlers } from '@pivi/sdk/app';
+import type { PlaybackProgress } from '@pivi/sdk/protocol';
 import {
 	authUrl,
 	checkPin,
@@ -19,6 +20,7 @@ import {
 	fetchLibraryPage,
 	fetchServers,
 	PlexError,
+	reportTimeline,
 	search,
 	setWatched,
 	type Item,
@@ -31,6 +33,7 @@ import * as auth from './auth';
 import { connect } from './connections';
 import { clearRecentSearches, loadRecentSearches, recentSearches, rememberSearch } from './recentSearches';
 import { planStream, resolvePlan } from './stream';
+import { ProgressStore, resumePosition } from './progress';
 import {
 	currentRoute,
 	dashboardCards,
@@ -632,7 +635,34 @@ export function createPlexApp(host: Host, options: PlexAppOptions = {}): AppHand
 		const item = await fetchItem(server, sessionId);
 		const plan = planStream(item, { maxHeight, codecs });
 		log('info', `Playing ${item.key} ${plan.kind === 'direct' ? 'directly' : 'through the transcoder'}`);
-		return resolvePlan(server, item, plan, `pivi-${randomUUID()}`);
+		const stream = await resolvePlan(server, item, plan, `pivi-${randomUUID()}`);
+		const startPosition = await resumeFrom(item);
+		return startPosition === undefined ? stream : { ...stream, startPosition };
+	}
+
+	// Plex keeps the position (viewOffset). What the player reported in this
+	// run wins, since the server may not have it yet when an item is reopened.
+	const reported = new ProgressStore();
+	async function resumeFrom(item: Item): Promise<number | undefined> {
+		const local = await reported.get(item.key);
+		if (local) return local.watched ? undefined : resumePosition(local.position, local.duration);
+		return resumePosition(item.viewOffset, item.duration ?? 0);
+	}
+
+	// Writes the player's position back to the server, so continue watching,
+	// other Plex clients and the next resume all know it.
+	async function onPlaybackProgress(progress: PlaybackProgress) {
+		await reported.record(progress);
+		if (model.phase !== 'ready' || !model.server) return;
+		const { sessionId, state, duration } = progress;
+		const position = state === 'ended' ? duration : progress.position;
+		try {
+			await reportTimeline(model.server, sessionId, state === 'ended' ? 'stopped' : state, position, duration);
+		} catch (err) {
+			log('warn', `Couldn't report progress: ${describe(err)}`);
+			return;
+		}
+		if (state === 'stopped' || state === 'ended') invalidate();
 	}
 
 	// The player asks this when a video played to its end: it counts as
@@ -688,6 +718,7 @@ export function createPlexApp(host: Host, options: PlexAppOptions = {}): AppHand
 			if (event.screenId === SCREEN_ID) onEvent(event.eventId, event.value);
 		},
 		resolveStream,
-		resolveNext
+		resolveNext,
+		onPlaybackProgress
 	};
 }

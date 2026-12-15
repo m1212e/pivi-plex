@@ -68,7 +68,7 @@ export function installFakePlex(): FakePlex {
 	const recorded = (url: URL, token: string | null): Response => {
 		if (token !== ACCOUNT_TOKEN || revoked) return new Response('', { status: 401 });
 		if (url.pathname === '/identity') return json({ MediaContainer: { machineIdentifier: SERVER_ID } });
-		if (url.pathname === '/:/scrobble' || url.pathname === '/:/unscrobble') return new Response('');
+		if (['/:/scrobble', '/:/unscrobble', '/:/timeline'].includes(url.pathname)) return new Response('');
 		if (url.pathname === '/video/:/transcode/universal/decision') {
 			return json({ MediaContainer: { generalDecisionCode: 1001, generalDecisionText: 'Direct play not available; Conversion OK.' } });
 		}

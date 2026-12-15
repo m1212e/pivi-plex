@@ -275,6 +275,28 @@ describe('playback', () => {
 		expect(plex.requests.some((url) => url.pathname === '/:/scrobble' && url.searchParams.get('key') === '5')).toBe(true);
 	});
 
+	it('reports the position to the server and resumes from it', async () => {
+		await app.onPlaybackProgress!({ sessionId: '1', position: 600, duration: 1200, state: 'paused' });
+		const timeline = plex.requests.find((url) => url.pathname === '/:/timeline')!;
+		expect(timeline.searchParams.get('ratingKey')).toBe('1');
+		expect(timeline.searchParams.get('state')).toBe('paused');
+		expect(timeline.searchParams.get('time')).toBe('600000');
+		expect(timeline.searchParams.get('duration')).toBe('1200000');
+		expect((await app.resolveStream!({ sessionId: '1' })).startPosition).toBe(600);
+	});
+
+	it('reports an ended video as stopped at its end, and starts it over', async () => {
+		await app.onPlaybackProgress!({ sessionId: '1', position: 1195, duration: 1200, state: 'ended' });
+		const timeline = plex.requests.filter((url) => url.pathname === '/:/timeline').at(-1)!;
+		expect(timeline.searchParams.get('state')).toBe('stopped');
+		expect(timeline.searchParams.get('time')).toBe('1200000');
+		expect((await app.resolveStream!({ sessionId: '1' })).startPosition).toBeUndefined();
+	});
+
+	it('starts unplayed items at the beginning', async () => {
+		expect((await app.resolveStream!({ sessionId: '2' })).startPosition).toBeUndefined();
+	});
+
 	it('has nothing after a movie', async () => {
 		expect(await app.resolveNext!({ sessionId: '1', context: 'plex' })).toEqual({});
 	});
